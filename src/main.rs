@@ -39,7 +39,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     "content": args.prompt
                 }
             ],
-            "model": "anthropic/claude-haiku-4.5",
+            "model": "arcee-ai/trinity-large-preview:free",
             "tools": [
                         {
                             "type": "function",
@@ -65,10 +65,21 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // You can use print statements as follows for debugging, they'll be visible when running tests.
     eprintln!("Logs from your program will appear here!");
 
-    // TODO: Uncomment the lines below to pass the first stage
     if let Some(content) = response["choices"][0]["message"]["content"].as_str() {
         println!("{}", content);
     }
+
+    // let choice = response["choices"][0].as_str();
+    // let id = response["choices"][0]["message"]["tool_calls"]["id"].as_str();
+    // let tool_call_type = response["choices"][0]["message"]["tool_calls"]["type"].as_str();
+    // let function = response["choices"][0]["message"]["tool_calls"]["function"].as_str();
+    // let function_name = response["choices"][0]["messsage"]["tool_calls"]["function"]["name"].as_str();
+    if let Some(function_args) = response["choices"][0]["message"]["tool_calls"]["function"]["arguments"].as_str() {
+        println!("{}", function_args);
+    }
+
+    // let filename = &function_args[]
+    // let file_as_string = std::fs::read_to_string(path);
 
     Ok(())
 }
