@@ -36,8 +36,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             "messages": [
                 {
                     "role": "user",
-                    "content": args.prompt,
-                    "tools": [
+                    "content": args.prompt
+                }
+            ],
+            "model": "anthropic/claude-haiku-4.5",
+            "tools": [
                         {
                             "type": "function",
                             "function": {
@@ -56,9 +59,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                             }
                         }
                     ]
-                }
-            ],
-            "model": "anthropic/claude-haiku-4.5",
         }))
         .await?;
 
