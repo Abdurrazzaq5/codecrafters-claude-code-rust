@@ -39,7 +39,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     "content": args.prompt
                 }
             ],
-            "model": "arcee-ai/trinity-large-preview:free",
+            "model": "anthropic/claude-haiku-4.5",
             "tools": [
                         {
                             "type": "function",
