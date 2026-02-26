@@ -1,4 +1,3 @@
-// main.rs
 use async_openai::{Client, config::OpenAIConfig};
 use clap::Parser;
 use serde_json::{Value, json};
@@ -57,6 +56,27 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                                 "required": ["file_path"]
                             }
                         }
+                    },
+                    {
+                        "type": "function",
+                        "function": {
+                            "name": "Write",
+                            "description": "Write content to a file",
+                            "parameters": {
+                                "type": "object",
+                                "required": ["file_path", "content"],
+                                "properties": {
+                                    "file_path": {
+                                        "type": "string",
+                                        "description": "The path of the file to write to"
+                                    },
+                                    "content": {
+                                        "type": "string",
+                                        "description": "The content to write to the file"
+                                    }
+                            }
+                            }
+                        }
                     }
                 ]
             }))
@@ -82,6 +102,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     match std::fs::read_to_string(file_path) {
                         Ok(contents) => contents,
                         Err(e) => format!("Error reading file: {}", e),
+                    }
+                } else if name == "Write" {
+                    let file_path = arguments["file_path"].as_str().unwrap();
+                    let content = arguments["content"].as_str().unwrap();
+                    match std::fs::write(file_path, content) {
+                        Ok(_) => format!("Successfully wrote to {}", file_path),
+                        Err(e) => format!("Error writing file: {}", e),
                     }
                 } else {
                     format!("Unknown tool: {}", name)
