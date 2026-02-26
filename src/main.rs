@@ -77,6 +77,23 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                             }
                             }
                         }
+                    },
+                    {
+                        "type": "function",
+                        "function": {
+                            "name": "Bash",
+                            "description": "Execute a shell command",
+                            "parameters": {
+                                "type": "object",
+                                "required": ["command"],
+                                "properties": {
+                                    "command": {
+                                        "type": "string",
+                                        "description": "The command to execute"
+                                    }
+                                }
+                            }
+                        }
                     }
                 ]
             }))
@@ -110,6 +127,26 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                         Ok(_) => format!("Successfully wrote to {}", file_path),
                         Err(e) => format!("Error writing file: {}", e),
                     }
+                } else if name == "Bash" {
+                    let command = arguments["command"].as_str().unwrap();
+                    match std::process::Command::new("sh")
+                        .arg("-c")
+                        .arg(command)
+                        .output()
+                    {
+                        Ok(output) => {
+                            if output.status.success() {
+                                String::from_utf8_lossy(&output.stdout).to_string()
+                            } else {
+                                format!(
+                                    "Command failed with error: {}",
+                                    String::from_utf8_lossy(&output.stderr)
+                                )
+                            }
+                        }
+                        Err(e) => format!("Error executing command: {}", e),
+                    }
+
                 } else {
                     format!("Unknown tool: {}", name)
                 };
